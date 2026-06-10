@@ -1,0 +1,359 @@
+
+        /* ─── RESET & BASE ─────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f6f4;
+            color: #1a2e1a;
+        }
+
+        /* ─── MAIN CONTAINER ───────────────────────────────── */
+        .main-container {
+            padding: 2rem 2.5rem;
+            max-width: 960px;
+        }
+
+        /* ─── PORTAL GREETING ──────────────────────────────── */
+        .portal-greeting { margin-bottom: 2rem; }
+        .portal-greeting .sub {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: #6b8f6b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .portal-greeting .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #1a2e1a;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .portal-greeting .name span { color: #00897b; }
+
+        /* ─── ACTIONS BAR ──────────────────────────────────── */
+        .actions-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            font-weight: 600;
+            color: #7a9e7a;
+        }
+        .btn-nueva {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #004d40;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: .02em;
+            transition: opacity .15s, transform .1s;
+        }
+        .btn-nueva:hover { opacity: .88; transform: translateY(-1px); }
+
+        /* ─── ALERT BANNERS ────────────────────────────────── */
+        .alert-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            animation: slideIn .35s ease-out;
+        }
+        .alert-banner.success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .alert-banner.danger  { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; }
+        @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ─── SUMMARY STATS ────────────────────────────────── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e0ebe0;
+            padding: 1.1rem 1.3rem;
+            animation: fadeUp .4s ease-out both;
+        }
+        .stat-card:nth-child(1) { animation-delay: 0ms; }
+        .stat-card:nth-child(2) { animation-delay: 60ms; }
+        .stat-card:nth-child(3) { animation-delay: 120ms; }
+        .stat-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px;
+            margin-bottom: .7rem;
+        }
+        .stat-icon.dinero    { background: #e8f5e9; color: #2e7d32; }
+        .stat-icon.medicinas { background: #e3f2fd; color: #1565c0; }
+        .stat-icon.insumos   { background: #fff8e1; color: #f57f17; }
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: #9eb89e;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .stat-value {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a2e1a;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ─── DONATION CARDS ───────────────────────────────── */
+        .donations-list { display: flex; flex-direction: column; gap: .9rem; }
+
+        .donation-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e0ebe0;
+            overflow: hidden;
+            animation: fadeUp .45s ease-out both;
+            transition: box-shadow .2s;
+        }
+        .donation-card:hover { box-shadow: 0 4px 20px rgba(0,77,64,.07); }
+        .donation-card.cancelada { opacity: .6; }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+        /* card header strip */
+        .card-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.4rem;
+            border-bottom: 1px solid #edf3ed;
+        }
+        .card-strip-left { display: flex; align-items: center; gap: 12px; }
+
+        /* tipo icon circle */
+        .tipo-circle {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .tipo-circle.dinero    { background: #e8f5e9; color: #2e7d32; }
+        .tipo-circle.medicinas { background: #e3f2fd; color: #1565c0; }
+        .tipo-circle.insumos   { background: #fff8e1; color: #f57f17; }
+
+        .donante-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a2e1a;
+            margin-bottom: 2px;
+        }
+        .donante-meta {
+            font-size: 12px;
+            color: #7a9e7a;
+        }
+
+        /* estado badge in card */
+        .estado-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            flex-shrink: 0;
+        }
+        .estado-pill.activa   { background: #e8f5e9; color: #2e7d32; }
+        .estado-pill.cancelada{ background: #fce4ec; color: #c62828; }
+
+        /* card body */
+        .card-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.4rem;
+        }
+        .detail-item label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: #9eb89e;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .detail-item p {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a2e1a;
+        }
+        .detail-item p.monto { color: #2e7d32; font-size: 16px; font-weight: 600; }
+
+        /* tipo badge inline */
+        .tipo-badge {
+            display: inline-block;
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .05em;
+        }
+        .tipo-badge.dinero    { background: #e8f5e9; color: #2e7d32; }
+        .tipo-badge.medicinas { background: #e3f2fd; color: #1565c0; }
+        .tipo-badge.insumos   { background: #fff8e1; color: #f57f17; }
+
+        /* action buttons */
+        .card-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn-icon {
+            width: 34px; height: 34px;
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            transition: background .15s, transform .1s;
+            flex-shrink: 0;
+        }
+        .btn-icon:hover { transform: translateY(-1px); }
+        .btn-icon.edit   { background: #e3f2fd; color: #1565c0; border-color: #bbdefb; }
+        .btn-icon.edit:hover { background: #bbdefb; }
+        .btn-icon.cancel { background: #fce4ec; color: #c62828; border-color: #f48fb1; border: none; }
+        .btn-icon.cancel:hover { background: #f48fb1; }
+
+        /* ─── EMPTY STATE ──────────────────────────────────── */
+        .empty-state {
+            text-align: center;
+            padding: 3.5rem 1rem;
+            color: #9eb89e;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e0ebe0;
+        }
+        .empty-state i { font-size: 44px; margin-bottom: 1rem; opacity: .3; display: block; }
+        .empty-state p { font-size: 14px; }
+
+        /* ─── MODALS ───────────────────────────────────────── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,20,0,.55);
+            display: none;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(2px);
+        }
+        .modal-box {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 720px;
+            box-shadow: 0 24px 48px rgba(0,0,0,.15);
+            animation: modalIn .25s ease-out;
+        }
+        @keyframes modalIn { from { opacity:0; transform:translateY(-12px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #edf3ed;
+            margin-bottom: 1.5rem; padding-bottom: 1rem;
+        }
+        .modal-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px; color: #1a2e1a; font-weight: 600;
+        }
+        .modal-header h3 i { color: #00897b; margin-right: 6px; }
+        .close-modal {
+            background: none; border: none;
+            font-size: 26px; cursor: pointer;
+            color: #9eb89e; line-height: 1;
+            transition: color .15s;
+        }
+        .close-modal:hover { color: #c53030; }
+        .modal-footer {
+            margin-top: 1.5rem; padding-top: 1rem;
+            border-top: 1px solid #edf3ed;
+            display: flex; justify-content: flex-end; gap: 10px;
+        }
+
+        /* form fields */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-label {
+            display: block;
+            margin-top: 14px; margin-bottom: 4px;
+            font-weight: 600; color: #4a6f4a;
+            font-size: 12px; text-transform: uppercase; letter-spacing: .07em;
+        }
+        .form-input, .form-select {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid #d4e4d4; border-radius: 8px;
+            font-size: 14px; font-family: 'DM Sans', sans-serif;
+            color: #1a2e1a; background: #fff; outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .form-input:focus, .form-select:focus {
+            border-color: #00897b;
+            box-shadow: 0 0 0 3px rgba(0,137,123,.12);
+        }
+
+        /* buttons */
+        .btn-primary {
+            background: #004d40; color: #fff;
+            border: none; border-radius: 9px;
+            padding: 10px 22px; font-size: 13px; font-weight: 600;
+            cursor: pointer; font-family: 'DM Sans', sans-serif;
+            transition: opacity .15s;
+        }
+        .btn-primary:hover { opacity: .85; }
+        .btn-secondary-modal {
+            background: transparent; color: #4a6f4a;
+            border: 1px solid #d4e4d4; border-radius: 9px;
+            padding: 10px 20px; font-size: 13px; font-weight: 500;
+            cursor: pointer; font-family: 'DM Sans', sans-serif;
+            transition: background .15s;
+        }
+        .btn-secondary-modal:hover { background: #f4f6f4; }
+        .btn-danger {
+            background: #c62828; color: #fff;
+            border: none; border-radius: 9px;
+            padding: 10px 22px; font-size: 13px; font-weight: 600;
+            cursor: pointer; font-family: 'DM Sans', sans-serif;
+            transition: opacity .15s; text-decoration: none;
+            display: inline-block;
+        }
+        .btn-danger:hover { opacity: .85; }
+
+        /* heart animation */
+        @keyframes breakHeart { 0%{transform:scale(.5);opacity:0} 50%{transform:scale(1.2)} 100%{transform:scale(1);opacity:1} }
+        .heart-anim { animation: breakHeart .6s ease-out; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+        .heartbeat { animation: heartbeat 1.5s infinite; }
+
+        @media (max-width: 640px) {
+            .main-container { padding: 1.25rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .card-body { grid-template-columns: 1fr 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }

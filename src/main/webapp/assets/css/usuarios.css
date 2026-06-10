@@ -1,0 +1,337 @@
+RESET & BASE ─────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f6f4;
+            color: #1a2e1a;
+        }
+
+        /* ─── MAIN CONTAINER ───────────────────────────────── */
+        .main-container {
+            padding: 2rem 2.5rem;
+            max-width: 900px;
+        }
+
+        /* ─── PORTAL GREETING ──────────────────────────────── */
+        .portal-greeting { margin-bottom: 2rem; }
+        .portal-greeting .sub {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: #6b8f6b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .portal-greeting .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #1a2e1a;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .portal-greeting .name span { color: #00897b; }
+
+        /* ─── ACTIONS BAR ──────────────────────────────────── */
+        .actions-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            font-weight: 600;
+            color: #7a9e7a;
+        }
+        .btn-nueva {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #004d40;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: .02em;
+            transition: opacity .15s, transform .1s;
+        }
+        .btn-nueva:hover { opacity: .88; transform: translateY(-1px); }
+
+        /* ─── ALERT BANNERS ────────────────────────────────── */
+        .alert-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            animation: slideIn .35s ease-out;
+        }
+        .alert-banner.success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .alert-banner.danger  { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; }
+        @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ─── USER CARDS GRID ──────────────────────────────── */
+        .usuarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .usuario-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e0ebe0;
+            overflow: hidden;
+            animation: fadeUp .45s ease-out both;
+            transition: box-shadow .2s, transform .15s;
+        }
+        .usuario-card:hover {
+            box-shadow: 0 8px 28px rgba(0,77,64,.09);
+            transform: translateY(-2px);
+        }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+        /* avatar strip */
+        .user-strip {
+            padding: 1.4rem 1.3rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* rol determina color de strip */
+        .user-strip.admin          { background: #3b0000; }
+        .user-strip.recepcion      { background: #004d40; }
+        .user-strip.trabajo_social { background: #2d1b69; }
+        .user-strip.medico         { background: #0d3261; }
+        .user-strip.default        { background: #2d3748; }
+
+        .user-avatar {
+            width: 58px; height: 58px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.15);
+            border: 2px solid rgba(255,255,255,.28);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: .65rem;
+            flex-shrink: 0;
+        }
+        .user-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+        .user-id {
+            font-size: 11px;
+            color: rgba(255,255,255,.45);
+            letter-spacing: .08em;
+        }
+
+        /* rol badge on strip */
+        .rol-badge {
+            display: inline-block;
+            margin-top: .6rem;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+        .rol-badge.admin          { background: rgba(255,255,255,.13); color: #fca5a5; border: 1px solid rgba(255,255,255,.2); }
+        .rol-badge.recepcion      { background: rgba(255,255,255,.13); color: #6ee7b7; border: 1px solid rgba(255,255,255,.2); }
+        .rol-badge.trabajo_social { background: rgba(255,255,255,.13); color: #c4b5fd; border: 1px solid rgba(255,255,255,.2); }
+        .rol-badge.medico         { background: rgba(255,255,255,.13); color: #93c5fd; border: 1px solid rgba(255,255,255,.2); }
+        .rol-badge.default        { background: rgba(255,255,255,.13); color: #e2e8f0; border: 1px solid rgba(255,255,255,.2); }
+
+        /* card info */
+        .user-info {
+            padding: .9rem 1.3rem;
+            border-bottom: 1px solid #edf3ed;
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: #3a5a3a;
+            padding: 5px 0;
+            border-bottom: 1px solid #edf3ed;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-row i {
+            width: 26px; height: 26px;
+            border-radius: 7px;
+            background: #f0f7f0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px;
+            color: #00897b;
+            flex-shrink: 0;
+        }
+
+        /* card footer */
+        .user-footer {
+            display: flex;
+            gap: 8px;
+            padding: .85rem 1.3rem;
+            justify-content: flex-end;
+        }
+        .btn-icon {
+            width: 34px; height: 34px;
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            transition: background .15s, transform .1s;
+        }
+        .btn-icon:hover { transform: translateY(-1px); }
+        .btn-icon.edit { background: #e3f2fd; color: #1565c0; border-color: #bbdefb; }
+        .btn-icon.edit:hover { background: #bbdefb; }
+        .btn-icon.del  { background: #fce4ec; color: #c62828; border: none; }
+        .btn-icon.del:hover  { background: #f48fb1; }
+
+        /* current user badge */
+        .you-badge {
+            position: absolute;
+            top: .75rem; right: .85rem;
+            background: rgba(255,255,255,.18);
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            color: rgba(255,255,255,.8);
+            letter-spacing: .05em;
+        }
+
+        /* ─── EMPTY STATE ──────────────────────────────────── */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e0ebe0;
+            color: #9eb89e;
+        }
+        .empty-state i { font-size: 48px; display: block; margin-bottom: 1rem; opacity: .3; }
+        .empty-state h3 { font-size: 16px; font-weight: 500; color: #4a6f4a; margin-bottom: 4px; }
+        .empty-state p { font-size: 13px; }
+
+        /* ─── MODALS ───────────────────────────────────────── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,20,0,.55);
+            display: none;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(2px);
+        }
+        .modal-box {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 24px 48px rgba(0,0,0,.15);
+            animation: modalIn .25s ease-out;
+        }
+        @keyframes modalIn { from { opacity:0; transform:translateY(-12px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #edf3ed;
+            margin-bottom: 1.5rem; padding-bottom: 1rem;
+        }
+        .modal-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px; color: #1a2e1a; font-weight: 600;
+        }
+        .modal-header h3 i { color: #00897b; margin-right: 6px; }
+        .close-modal {
+            background: none; border: none;
+            font-size: 26px; cursor: pointer;
+            color: #9eb89e; line-height: 1;
+            transition: color .15s;
+        }
+        .close-modal:hover { color: #c53030; }
+        .modal-footer {
+            margin-top: 1.5rem; padding-top: 1rem;
+            border-top: 1px solid #edf3ed;
+            display: flex; justify-content: flex-end; gap: 10px;
+        }
+
+        /* form */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-label {
+            display: block;
+            margin-top: 14px; margin-bottom: 4px;
+            font-weight: 600; color: #4a6f4a;
+            font-size: 12px; text-transform: uppercase; letter-spacing: .07em;
+        }
+        .form-input, .form-select {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid #d4e4d4; border-radius: 8px;
+            font-size: 14px; font-family: 'DM Sans', sans-serif;
+            color: #1a2e1a; background: #fff; outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .form-input:focus, .form-select:focus {
+            border-color: #00897b;
+            box-shadow: 0 0 0 3px rgba(0,137,123,.12);
+        }
+
+        /* buttons */
+        .btn-primary {
+            background: #004d40; color: #fff;
+            border: none; border-radius: 9px;
+            padding: 10px 22px; font-size: 13px; font-weight: 600;
+            cursor: pointer; font-family: 'DM Sans', sans-serif;
+            transition: opacity .15s;
+        }
+        .btn-primary:hover { opacity: .85; }
+        .btn-secondary-modal {
+            background: transparent; color: #4a6f4a;
+            border: 1px solid #d4e4d4; border-radius: 9px;
+            padding: 10px 20px; font-size: 13px; font-weight: 500;
+            cursor: pointer; font-family: 'DM Sans', sans-serif;
+            transition: background .15s;
+        }
+        .btn-secondary-modal:hover { background: #f4f6f4; }
+
+        /* confirm delete */
+        .modal-confirm { max-width: 420px; text-align: center; border-top: 4px solid #c62828; }
+        .btn-danger-link {
+            background: #c62828; color: #fff;
+            border: none; border-radius: 9px;
+            padding: 10px 22px; font-size: 13px; font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none; display: inline-block;
+            transition: opacity .15s;
+        }
+        .btn-danger-link:hover { opacity: .85; }
+
+        @media (max-width: 580px) {
+            .main-container { padding: 1.25rem; }
+            .usuarios-grid { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
